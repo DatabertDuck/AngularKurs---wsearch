@@ -7,4 +7,9 @@ import {Component, Output} from '@angular/core';
 })
 export class SearchBarComponent {
   term = '';
+
+  onFormSubmit(event: SubmitEvent) {
+    event.preventDefault(); // prevents flashing and automatic clearing of the console.
+    console.log(this.term);
+  }
 }
