@@ -7,9 +7,4 @@ import {Component, Output} from '@angular/core';
 })
 export class SearchBarComponent {
   term = '';
-
-  onInput(value: Event) {
-    this.term = (value.target as HTMLInputElement).value;
-    console.log("parsedValue: ", this.term);
-  }
 }
