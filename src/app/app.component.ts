@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Output, EventEmitter} from '@angular/core';
 import {WikipediaService} from "./wikipedia.service";
 
 @Component({
@@ -13,10 +13,9 @@ export class AppComponent {
   }
 
   onTerm(term: string) {
-    console.log('I am the app and here is the term:', term);
-    // From here we want to call the
-    // (wikipedia) service's search method
-    const results = this.wikipedia.search(term);
-    console.log(`Wikipedia API response: ${results}`);
+    this.wikipedia.search(term).subscribe((response) => {
+      console.log(response);
+    });
+
   }
 }
