@@ -5,7 +5,7 @@
 // RUN FROM SAFARI!!! NOT CHROME
 
 const { fromEvent } = Rx;
-const { map } = RxOperators;
+const { map, pluck } = RxOperators;
 
 const input = document.createElement("input");
 const container = document.querySelector(".container");
@@ -14,7 +14,8 @@ container.appendChild(input);
 // First argument is the html element, second argument is the event to watch for: 'input'
 const observable = fromEvent(input, 'input')
   .pipe(
-    map(event => event.target.value),
+    pluck('target', 'value'),
+    // map(event => event.target.value),
     map(value => parseInt(value)),
     map(parsedValue => {
       if (isNaN(parsedValue)) {
