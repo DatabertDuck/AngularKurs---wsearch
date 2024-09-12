@@ -22,19 +22,11 @@ const observable = new Observable((subscriber) => {
   subscriber.error(new Error('something went wrong')); // But don't """throw new Error('something went wrong')"""
 });
 
-observable.subscribe({
-  next(value) {
-    console.log('Got a value', value);
-  },
-  complete() {
-    // The complete function is called without any arguments
-    console.log('Observable is complete. Don\'t expect any more values');
-  },
-  error(err) {
-    console.log('BAD THING !!!', err.message);
-  }
-
-});
+observable.subscribe(
+  (value) => console.log('Next value:', value), // next (used mostly)
+  (err) => console.log('BAD THING!!', err.message), // error (seldom used)
+  () => console.log('COMPLETE') // complete (seldom used)
+);
 
 // This last statement needs to be an observable (when using this visualizer tool),
 // because it feeds the events to the visualizer.
