@@ -15,7 +15,13 @@ container.appendChild(input);
 const observable = fromEvent(input, 'input')
   .pipe(
     map(event => event.target.value),
-    map(value => value)
+    map(value => parseInt(value)),
+    map(parsedValue => {
+      if (isNaN(parsedValue)) {
+        throw new Error("Enter a number!");
+      }
+      return parsedValue;
+    })
   )
 
 observable;
