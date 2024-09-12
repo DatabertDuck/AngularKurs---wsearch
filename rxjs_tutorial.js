@@ -14,8 +14,8 @@ container.appendChild(input);
 // First argument is the html element, second argument is the event to watch for: 'input'
 const observable = fromEvent(input, 'input')
   .pipe(
-    map(event => event.target.value), // From the full Event object, pull the target.value (the input in this case)
-    map(value => console.log(value)) // See that only the input key is displayed
+    map(event => event.target.value),
+    map(value => value)
   )
 
 observable;
