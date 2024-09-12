@@ -24,4 +24,13 @@ const observable = fromEvent(input, 'input')
     })
   )
 
+observable.subscribe({
+  next(val) { // "val is a chosen variable name"
+    console.log(`Your number is ${val}`)
+  },
+  error(someError) { // "someError is a chosen variable name"
+    console.error("BAD THANG HAPPENG!!!", someError.message);
+  },
+});
+
 observable;
