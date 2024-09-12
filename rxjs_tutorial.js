@@ -14,8 +14,8 @@ container.appendChild(input);
 // First argument is the html element, second argument is the event to watch for: 'input'
 const observable = fromEvent(input, 'input')
   .pipe(
-    pluck('target', 'value'),
-    // map(event => event.target.value),
+    // pluck('target', 'value'),
+    map(event => event?.target?.value), // since pluck is officially deprecated
     map(value => parseInt(value)),
     map(parsedValue => {
       if (isNaN(parsedValue)) {
