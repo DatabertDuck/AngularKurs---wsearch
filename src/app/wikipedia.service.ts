@@ -1,10 +1,33 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {Observable} from "rxjs";
+import {map, Observable} from "rxjs";
 
-const observable = new Observable<number>(observer => {
-  observer.next(1);
-});
+interface Car {
+  year: number;
+  color: string;
+  running: boolean; // Describes whether the car still works
+  make: {
+    name: string;
+    dateCreated: number;
+  }
+}
+
+// We claim that the Observable emits a Car object
+const observable = new Observable<Car>(observer => {
+  observer.next(
+    {
+      year: 2000,
+      color: 'red',
+      running: true,
+      make: {
+        name: 'Chevrolet',
+        dateCreated: 1950
+      }
+    }
+  );
+}).pipe(
+  map(event => event.make.name)
+)
 
 observable.subscribe(value => {
   console.log(value)
