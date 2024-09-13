@@ -1,5 +1,5 @@
 const { Observable } = Rx;
-const { tap } = RxOperators; // Used for console logging the different values that are flowing through the Pipe!
+const { tap, share } = RxOperators; // Used for console logging the different values that are flowing through the Pipe!
 const observable = new Observable((subscriber) => {
   console.log('Onto First')
   subscriber.next(1);
@@ -8,11 +8,16 @@ const observable = new Observable((subscriber) => {
   console.log('Onto Third')
   subscriber.next(3);
 
-  subscriber.complete();
+  setTimeout(() => {
+    subscriber.next(4);
+  }, 500); // half a second
 
-  subscriber.error(new Error('something went wrong'));
+  // subscriber.complete();
+  //
+  // subscriber.error(new Error('something went wrong'));
 }).pipe(
   tap(value => console.log('From tap:', value)),
+  share()
 );
 
 observable.subscribe(
